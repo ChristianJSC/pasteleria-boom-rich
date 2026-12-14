@@ -76,8 +76,8 @@ app.use('/docs', apiReference({
 }));
 
 // Iniciar servidor
-const PUERTO = 3001;
+const PUERTO = process.env.PORT || 3001;
 app.listen(PUERTO, () => {
-    console.log(`Servidor en http://localhost:${PUERTO}`);
-    console.log(`Documentación Scalar en http://localhost:${PUERTO}/docs`);
+    console.log(`Servidor corriendo en el puerto ${PUERTO}`);
 });
+
