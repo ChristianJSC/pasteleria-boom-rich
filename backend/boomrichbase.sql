@@ -1,11 +1,11 @@
 -- phpMyAdmin SQL Dump
--- version 5.2.3
+-- version 5.2.1
 -- https://www.phpmyadmin.net/
 --
 -- Servidor: localhost
--- Tiempo de generación: 13-12-2026 a las 02:51:47
--- Versión del servidor: 10.11.19-MariaDB
--- Versión de PHP: 8.5.13
+-- Tiempo de generación: 14-12-2026 a las 15:45:02
+-- Versión del servidor: 10.4.28-MariaDB
+-- Versión de PHP: 8.2.4
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -20,6 +20,32 @@ SET time_zone = "+00:00";
 --
 -- Base de datos: `boom_rich`
 --
+CREATE DATABASE IF NOT EXISTS `boom_rich` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
+USE `boom_rich`;
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `detalle_pedidos`
+--
+
+CREATE TABLE `detalle_pedidos` (
+  `id` int(11) NOT NULL,
+  `pedido_id` int(11) NOT NULL,
+  `producto_id` int(11) NOT NULL,
+  `cantidad` int(11) NOT NULL,
+  `precio_unitario` decimal(10,2) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Volcado de datos para la tabla `detalle_pedidos`
+--
+
+INSERT INTO `detalle_pedidos` (`id`, `pedido_id`, `producto_id`, `cantidad`, `precio_unitario`) VALUES
+(1, 1, 21, 2, 65.00),
+(2, 2, 22, 1, 95.00),
+(3, 2, 23, 1, 85.00),
+(4, 3, 20, 1, 85.00);
 
 -- --------------------------------------------------------
 
@@ -76,7 +102,34 @@ INSERT INTO `log_accesos` (`id`, `usuario_id`, `correo_usuario`, `ip`, `evento`,
 (32, 2, 'amanda@gmail.com', '192.168.1.10', 'salida', 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36', '2026-12-12 05:00:25'),
 (33, 7, 'admin@boom-rich.com', '192.168.1.10', 'ingreso', 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36', '2026-12-12 05:00:56'),
 (34, 7, 'admin@boom-rich.com', '192.168.1.10', 'salida', 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36', '2026-12-12 05:04:16'),
-(35, 2, 'amanda@gmail.com', '192.168.1.10', 'ingreso', 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36', '2026-12-12 05:04:31');
+(35, 2, 'amanda@gmail.com', '192.168.1.10', 'ingreso', 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36', '2026-12-12 05:04:31'),
+(36, 8, 'correo@boomrich.com', '::1', 'ingreso', 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', '2026-12-14 13:59:33'),
+(37, 8, 'correo@boomrich.com', '::1', 'salida', 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', '2026-12-14 14:04:10'),
+(38, 8, 'correo@boomrich.com', '::1', 'ingreso', 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', '2026-12-14 14:04:20'),
+(39, 8, 'correo@boomrich.com', '::1', 'salida', 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', '2026-12-14 14:28:54');
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `pedidos`
+--
+
+CREATE TABLE `pedidos` (
+  `id` int(11) NOT NULL,
+  `usuario_id` int(11) NOT NULL,
+  `fecha` timestamp NOT NULL DEFAULT current_timestamp(),
+  `total` decimal(10,2) NOT NULL,
+  `estado` enum('pendiente','en_preparacion','entregado','cancelado') DEFAULT 'pendiente'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Volcado de datos para la tabla `pedidos`
+--
+
+INSERT INTO `pedidos` (`id`, `usuario_id`, `fecha`, `total`, `estado`) VALUES
+(1, 8, '2026-12-14 14:00:14', 130.00, 'pendiente'),
+(2, 8, '2026-12-14 14:03:16', 180.00, 'pendiente'),
+(3, 8, '2026-12-14 14:17:20', 85.00, 'pendiente');
 
 -- --------------------------------------------------------
 
@@ -126,15 +179,15 @@ CREATE TABLE `tortas` (
 
 INSERT INTO `tortas` (`id`, `nombre`, `categoria`, `tamano`, `porciones`, `masa`, `relleno`, `cobertura`, `detalles`, `precio`, `imagen`, `activo`, `creado_en`) VALUES
 (19, 'Dulce de Durazno', 'Frutales', 'Mediana', '20 a 25 personas', 'Vainilla', 'Dulce de leche', 'Crema blanca', 'Decoración con duraznos y cerezas.', 85.00, NULL, 0, '2026-12-11 22:22:41'),
-(20, 'Tentación de Fresas', 'Frutales', 'Mediana', '20 a 25 personas', 'Chocolate', 'Fruta', 'Crema blanca y chocolate', 'Fresas, cerezas y galletas de chocolate.', 85.00, NULL, 0, '2026-12-11 22:22:41'),
+(20, 'Tentación de Fresas', 'Frutales', 'Mediana', '20 a 25 personas', 'Chocolate', 'Fruta', 'Crema blanca y chocolate', 'Fresas, cerezas y galletas de chocolate.', 85.00, NULL, 1, '2026-12-11 22:22:41'),
 (21, 'Chocolate con Fresas', 'Chocolate', 'Pequeña', '10 a 15 personas', 'Chocolate', 'Dulce de leche', 'Chocolate', 'Fresas cubiertas de chocolate y detalles de crema.', 65.00, NULL, 1, '2026-12-11 22:22:41'),
-(22, 'Jardín de Fresas', 'Frutales', 'Grande', '30 a 35 personas', 'Vainilla', 'Frutas', 'Crema rosada y blanca', 'Decoración con fresas frescas y flores de crema.', 95.00, NULL, 0, '2026-12-11 22:22:41'),
-(23, 'Oreo Chocolate', 'Chocolate', 'Mediana', '20 a 25 personas', 'Frutilla', 'Crema de leche', 'Crema de chocolate', 'Decoración con galletas de chocolate y fresas.', 85.00, NULL, 0, '2026-12-11 22:22:41'),
-(24, 'Fresas & Oreo', 'Oreo', 'Mediana', '20 a 25 personas', 'Vainilla', 'Crema de leche', 'Crema blanca y chocolate', 'Fresas, galletas de chocolate y lluvia de chocolate.', 85.00, NULL, 0, '2026-12-11 22:22:41'),
-(25, 'Trufa de Chocolate', 'Chocolate', 'Grande', '30 a 35 personas', 'Chocolate', 'Ganache', 'Chocolate semiamargo', 'Virutas de chocolate', 190.00, NULL, 0, '2026-12-11 23:55:09'),
-(26, 'Selva Negra', 'Chocolate', 'Grande', '20 a 25 personas', 'Vainilla', 'Dulce de leche', 'Crema', 'Sabor incomparable con toque a chocolate y mezcla de café.', 80.00, NULL, 0, '2026-12-12 04:26:29'),
-(27, 'Selva Negra', 'Chocolate', 'Grande', '20 a 25 personas', 'Vainilla', 'Dulce de leche', 'Crema', 'Sabor incomparable con toque a chocolate y mezcla de café.', 80.00, NULL, 0, '2026-12-12 04:32:53'),
-(28, 'Tomicho', 'Chocolate', 'Pequeña', '20 a 25 personas', 'Vainilla', 'Dulce de leche', 'Crema', 'Especial de michis', 40.00, NULL, 0, '2026-12-12 05:01:54');
+(22, 'Jardín de Fresas', 'Frutales', 'Grande', '30 a 35 personas', 'Vainilla', 'Frutas', 'Crema rosada y blanca', 'Decoración con fresas frescas y flores de crema.', 95.00, NULL, 1, '2026-12-11 22:22:41'),
+(23, 'Oreo Chocolate', 'Chocolate', 'Mediana', '20 a 25 personas', 'Frutilla', 'Crema de leche', 'Crema de chocolate', 'Decoración con galletas de chocolate y fresas.', 85.00, NULL, 1, '2026-12-11 22:22:41'),
+(24, 'Fresas & Oreo', 'Oreo', 'Mediana', '20 a 25 personas', 'Vainilla', 'Crema de leche', 'Crema blanca y chocolate', 'Fresas, galletas de chocolate y lluvia de chocolate.', 85.00, NULL, 1, '2026-12-11 22:22:41'),
+(25, 'Trufa de Chocolate', 'Chocolate', 'Grande', '30 a 35 personas', 'Chocolate', 'Ganache', 'Chocolate semiamargo', 'Virutas de chocolate', 190.00, NULL, 1, '2026-12-11 23:55:09'),
+(26, 'Selva Negra', 'Chocolate', 'Grande', '20 a 25 personas', 'Vainilla', 'Dulce de leche', 'Crema', 'Sabor incomparable con toque a chocolate y mezcla de café.', 80.00, NULL, 1, '2026-12-12 04:26:29'),
+(27, 'Selva Negra', 'Chocolate', 'Grande', '20 a 25 personas', 'Vainilla', 'Dulce de leche', 'Crema', 'Sabor incomparable con toque a chocolate y mezcla de café.', 80.00, NULL, 1, '2026-12-12 04:32:53'),
+(28, 'Tomicho', 'Chocolate', 'Pequeña', '20 a 25 personas', 'Vainilla', 'Dulce de leche', 'Crema', 'Especial de michis', 40.00, NULL, 1, '2026-12-12 05:01:54');
 
 -- --------------------------------------------------------
 
@@ -156,28 +209,6 @@ CREATE TABLE `usuarios` (
   `creado_en` timestamp NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
-
-CREATE TABLE IF NOT EXISTS pedidos (
-  id INT(11) NOT NULL AUTO_INCREMENT PRIMARY KEY,
-  usuario_id INT(11) NOT NULL,
-  fecha TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP(),
-  total DECIMAL(10,2) NOT NULL,
-  estado ENUM('pendiente','en_preparacion','entregado','cancelado') DEFAULT 'pendiente',
-  FOREIGN KEY (usuario_id) REFERENCES usuarios(id) ON DELETE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-
-
-CREATE TABLE IF NOT EXISTS detalle_pedidos (
-  id INT(11) NOT NULL AUTO_INCREMENT PRIMARY KEY,
-  pedido_id INT(11) NOT NULL,
-  producto_id INT(11) NOT NULL,
-  cantidad INT(11) NOT NULL,
-  precio_unitario DECIMAL(10,2) NOT NULL,
-  FOREIGN KEY (pedido_id) REFERENCES pedidos(id) ON DELETE CASCADE,
-  FOREIGN KEY (producto_id) REFERENCES tortas(id) ON DELETE RESTRICT
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-
-
 --
 -- Volcado de datos para la tabla `usuarios`
 --
@@ -188,11 +219,20 @@ INSERT INTO `usuarios` (`id`, `nombre`, `correo`, `telefono`, `password_hash`, `
 (3, 'brenda', 'brenda@gmail.com', '7894561', '$2b$10$ywjhbx9.9carKB3O3gDuKeXbUXv3y6E4QtcQ62ShXzPEidNhHv/q2', 'cliente', 0, NULL, NULL, 1, '2026-12-12 00:34:15'),
 (4, 'Jessica', 'jessi@gmail.com', '12365478', '$2b$10$2HUlF.KAUauQw96ddeTbsuOm41wmHqylUp./PANAr0r7VfPlUYxee', 'cliente', 0, NULL, NULL, 1, '2026-12-12 00:52:43'),
 (5, 'Administrador Boom Rich', 'admin@boom-rinch.com', '70000000', '$2b$10$I5Z7xHMnB.BBZWkKCQLoZOLtalhPPTV/j8ANaa4Dc5BesLe7aNVW.', 'admin', 0, NULL, NULL, 1, '2026-12-12 04:38:43'),
-(7, 'Administrador Boom Rich', 'admin@boom-rich.com', '70000000', '$2b$10$5Qh082szk.4K.hVLRFJydO6r.dTcROq18mtBoDQAA4tX4gaWvqXWO', 'admin', 0, NULL, NULL, 1, '2026-12-12 04:52:55');
+(7, 'Administrador Boom Rich', 'admin@boom-rich.com', '70000000', '$2b$10$5Qh082szk.4K.hVLRFJydO6r.dTcROq18mtBoDQAA4tX4gaWvqXWO', 'admin', 0, NULL, NULL, 1, '2026-12-12 04:52:55'),
+(8, 'christian soria', 'correo@boomrich.com', '79100000', '$2b$10$j78QgFrl8HZani6zv1ns3.DBom0Zx42CeKz6c64HWmi3FnTJNVY/W', 'admin', 0, NULL, NULL, 1, '2026-12-14 13:59:02');
 
 --
 -- Índices para tablas volcadas
 --
+
+--
+-- Indices de la tabla `detalle_pedidos`
+--
+ALTER TABLE `detalle_pedidos`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `pedido_id` (`pedido_id`),
+  ADD KEY `producto_id` (`producto_id`);
 
 --
 -- Indices de la tabla `log_accesos`
@@ -200,6 +240,13 @@ INSERT INTO `usuarios` (`id`, `nombre`, `correo`, `telefono`, `password_hash`, `
 ALTER TABLE `log_accesos`
   ADD PRIMARY KEY (`id`),
   ADD KEY `fk_log_usuario` (`usuario_id`);
+
+--
+-- Indices de la tabla `pedidos`
+--
+ALTER TABLE `pedidos`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `usuario_id` (`usuario_id`);
 
 --
 -- Indices de la tabla `personalizaciones`
@@ -226,10 +273,22 @@ ALTER TABLE `usuarios`
 --
 
 --
+-- AUTO_INCREMENT de la tabla `detalle_pedidos`
+--
+ALTER TABLE `detalle_pedidos`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+
+--
 -- AUTO_INCREMENT de la tabla `log_accesos`
 --
 ALTER TABLE `log_accesos`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=36;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=40;
+
+--
+-- AUTO_INCREMENT de la tabla `pedidos`
+--
+ALTER TABLE `pedidos`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 
 --
 -- AUTO_INCREMENT de la tabla `personalizaciones`
@@ -247,17 +306,30 @@ ALTER TABLE `tortas`
 -- AUTO_INCREMENT de la tabla `usuarios`
 --
 ALTER TABLE `usuarios`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
 
 --
 -- Restricciones para tablas volcadas
 --
 
 --
+-- Filtros para la tabla `detalle_pedidos`
+--
+ALTER TABLE `detalle_pedidos`
+  ADD CONSTRAINT `detalle_pedidos_ibfk_1` FOREIGN KEY (`pedido_id`) REFERENCES `pedidos` (`id`) ON DELETE CASCADE,
+  ADD CONSTRAINT `detalle_pedidos_ibfk_2` FOREIGN KEY (`producto_id`) REFERENCES `tortas` (`id`);
+
+--
 -- Filtros para la tabla `log_accesos`
 --
 ALTER TABLE `log_accesos`
   ADD CONSTRAINT `fk_log_usuario` FOREIGN KEY (`usuario_id`) REFERENCES `usuarios` (`id`) ON DELETE SET NULL;
+
+--
+-- Filtros para la tabla `pedidos`
+--
+ALTER TABLE `pedidos`
+  ADD CONSTRAINT `pedidos_ibfk_1` FOREIGN KEY (`usuario_id`) REFERENCES `usuarios` (`id`) ON DELETE CASCADE;
 
 --
 -- Filtros para la tabla `personalizaciones`
