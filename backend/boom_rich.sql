@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Servidor: localhost
--- Tiempo de generación: 14-12-2026 a las 15:45:02
+-- Tiempo de generación: 15-12-2026 a las 02:06:52
 -- Versión del servidor: 10.4.28-MariaDB
 -- Versión de PHP: 8.2.4
 
@@ -29,6 +29,7 @@ USE `boom_rich`;
 -- Estructura de tabla para la tabla `detalle_pedidos`
 --
 
+DROP TABLE IF EXISTS `detalle_pedidos`;
 CREATE TABLE `detalle_pedidos` (
   `id` int(11) NOT NULL,
   `pedido_id` int(11) NOT NULL,
@@ -45,7 +46,8 @@ INSERT INTO `detalle_pedidos` (`id`, `pedido_id`, `producto_id`, `cantidad`, `pr
 (1, 1, 21, 2, 65.00),
 (2, 2, 22, 1, 95.00),
 (3, 2, 23, 1, 85.00),
-(4, 3, 20, 1, 85.00);
+(4, 3, 20, 1, 85.00),
+(5, 4, 23, 1, 85.00);
 
 -- --------------------------------------------------------
 
@@ -53,6 +55,7 @@ INSERT INTO `detalle_pedidos` (`id`, `pedido_id`, `producto_id`, `cantidad`, `pr
 -- Estructura de tabla para la tabla `log_accesos`
 --
 
+DROP TABLE IF EXISTS `log_accesos`;
 CREATE TABLE `log_accesos` (
   `id` int(11) NOT NULL,
   `usuario_id` int(11) DEFAULT NULL,
@@ -106,7 +109,8 @@ INSERT INTO `log_accesos` (`id`, `usuario_id`, `correo_usuario`, `ip`, `evento`,
 (36, 8, 'correo@boomrich.com', '::1', 'ingreso', 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', '2026-12-14 13:59:33'),
 (37, 8, 'correo@boomrich.com', '::1', 'salida', 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', '2026-12-14 14:04:10'),
 (38, 8, 'correo@boomrich.com', '::1', 'ingreso', 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', '2026-12-14 14:04:20'),
-(39, 8, 'correo@boomrich.com', '::1', 'salida', 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', '2026-12-14 14:28:54');
+(39, 8, 'correo@boomrich.com', '::1', 'salida', 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', '2026-12-14 14:28:54'),
+(40, 8, 'correo@boomrich.com', '::1', 'ingreso', 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', '2026-12-14 17:36:13');
 
 -- --------------------------------------------------------
 
@@ -114,6 +118,7 @@ INSERT INTO `log_accesos` (`id`, `usuario_id`, `correo_usuario`, `ip`, `evento`,
 -- Estructura de tabla para la tabla `pedidos`
 --
 
+DROP TABLE IF EXISTS `pedidos`;
 CREATE TABLE `pedidos` (
   `id` int(11) NOT NULL,
   `usuario_id` int(11) NOT NULL,
@@ -129,7 +134,8 @@ CREATE TABLE `pedidos` (
 INSERT INTO `pedidos` (`id`, `usuario_id`, `fecha`, `total`, `estado`) VALUES
 (1, 8, '2026-12-14 14:00:14', 130.00, 'pendiente'),
 (2, 8, '2026-12-14 14:03:16', 180.00, 'pendiente'),
-(3, 8, '2026-12-14 14:17:20', 85.00, 'pendiente');
+(3, 8, '2026-12-14 14:17:20', 85.00, 'pendiente'),
+(4, 8, '2026-12-14 17:56:36', 85.00, 'pendiente');
 
 -- --------------------------------------------------------
 
@@ -137,6 +143,7 @@ INSERT INTO `pedidos` (`id`, `usuario_id`, `fecha`, `total`, `estado`) VALUES
 -- Estructura de tabla para la tabla `personalizaciones`
 --
 
+DROP TABLE IF EXISTS `personalizaciones`;
 CREATE TABLE `personalizaciones` (
   `id` int(11) NOT NULL,
   `usuario_id` int(11) DEFAULT NULL,
@@ -157,6 +164,7 @@ CREATE TABLE `personalizaciones` (
 -- Estructura de tabla para la tabla `tortas`
 --
 
+DROP TABLE IF EXISTS `tortas`;
 CREATE TABLE `tortas` (
   `id` int(11) NOT NULL,
   `nombre` varchar(120) NOT NULL,
@@ -178,7 +186,7 @@ CREATE TABLE `tortas` (
 --
 
 INSERT INTO `tortas` (`id`, `nombre`, `categoria`, `tamano`, `porciones`, `masa`, `relleno`, `cobertura`, `detalles`, `precio`, `imagen`, `activo`, `creado_en`) VALUES
-(19, 'Dulce de Durazno', 'Frutales', 'Mediana', '20 a 25 personas', 'Vainilla', 'Dulce de leche', 'Crema blanca', 'Decoración con duraznos y cerezas.', 85.00, NULL, 0, '2026-12-11 22:22:41'),
+(19, 'Dulce de Durazno', 'Frutales', 'Mediana', '20 a 25 personas', 'Vainilla', 'Dulce de leche', 'Crema blanca', 'Decoración con duraznos y cerezas.', 85.00, NULL, 1, '2026-12-11 22:22:41'),
 (20, 'Tentación de Fresas', 'Frutales', 'Mediana', '20 a 25 personas', 'Chocolate', 'Fruta', 'Crema blanca y chocolate', 'Fresas, cerezas y galletas de chocolate.', 85.00, NULL, 1, '2026-12-11 22:22:41'),
 (21, 'Chocolate con Fresas', 'Chocolate', 'Pequeña', '10 a 15 personas', 'Chocolate', 'Dulce de leche', 'Chocolate', 'Fresas cubiertas de chocolate y detalles de crema.', 65.00, NULL, 1, '2026-12-11 22:22:41'),
 (22, 'Jardín de Fresas', 'Frutales', 'Grande', '30 a 35 personas', 'Vainilla', 'Frutas', 'Crema rosada y blanca', 'Decoración con fresas frescas y flores de crema.', 95.00, NULL, 1, '2026-12-11 22:22:41'),
@@ -187,7 +195,8 @@ INSERT INTO `tortas` (`id`, `nombre`, `categoria`, `tamano`, `porciones`, `masa`
 (25, 'Trufa de Chocolate', 'Chocolate', 'Grande', '30 a 35 personas', 'Chocolate', 'Ganache', 'Chocolate semiamargo', 'Virutas de chocolate', 190.00, NULL, 1, '2026-12-11 23:55:09'),
 (26, 'Selva Negra', 'Chocolate', 'Grande', '20 a 25 personas', 'Vainilla', 'Dulce de leche', 'Crema', 'Sabor incomparable con toque a chocolate y mezcla de café.', 80.00, NULL, 1, '2026-12-12 04:26:29'),
 (27, 'Selva Negra', 'Chocolate', 'Grande', '20 a 25 personas', 'Vainilla', 'Dulce de leche', 'Crema', 'Sabor incomparable con toque a chocolate y mezcla de café.', 80.00, NULL, 1, '2026-12-12 04:32:53'),
-(28, 'Tomicho', 'Chocolate', 'Pequeña', '20 a 25 personas', 'Vainilla', 'Dulce de leche', 'Crema', 'Especial de michis', 40.00, NULL, 1, '2026-12-12 05:01:54');
+(28, 'Tomicho', 'Chocolate', 'Pequeña', '20 a 25 personas', 'Vainilla', 'Dulce de leche', 'Crema', 'Especial de michis', 40.00, NULL, 1, '2026-12-12 05:01:54'),
+(29, 'tradicional', 'Frutales', 'Mediana', '20 a 25 personas', 'Vainilla', 'Dulce de leche', 'Crema', 'asd', 75.00, NULL, 1, '2026-12-14 17:38:04');
 
 -- --------------------------------------------------------
 
@@ -195,6 +204,7 @@ INSERT INTO `tortas` (`id`, `nombre`, `categoria`, `tamano`, `porciones`, `masa`
 -- Estructura de tabla para la tabla `usuarios`
 --
 
+DROP TABLE IF EXISTS `usuarios`;
 CREATE TABLE `usuarios` (
   `id` int(11) NOT NULL,
   `nombre` varchar(120) NOT NULL,
@@ -276,19 +286,19 @@ ALTER TABLE `usuarios`
 -- AUTO_INCREMENT de la tabla `detalle_pedidos`
 --
 ALTER TABLE `detalle_pedidos`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 
 --
 -- AUTO_INCREMENT de la tabla `log_accesos`
 --
 ALTER TABLE `log_accesos`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=40;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=41;
 
 --
 -- AUTO_INCREMENT de la tabla `pedidos`
 --
 ALTER TABLE `pedidos`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 
 --
 -- AUTO_INCREMENT de la tabla `personalizaciones`
@@ -300,7 +310,7 @@ ALTER TABLE `personalizaciones`
 -- AUTO_INCREMENT de la tabla `tortas`
 --
 ALTER TABLE `tortas`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=29;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=30;
 
 --
 -- AUTO_INCREMENT de la tabla `usuarios`
